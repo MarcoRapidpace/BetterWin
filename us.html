@@ -333,8 +333,8 @@
         <div class="col-map">
         <div class="section-title" id="journey">🗺️ Player Journey Map</div>
         <div class="map-block" style="margin-top:0">
-            <div class="map-label">Status · 12 Oct 2026</div>
-            <p class="map-note" style="margin:0"><span class="tag live" style="margin-left:0">Live</span> running in Rapidpace now &nbsp; <span class="tag test">Finalising testing</span> built, final checks before switching on &nbsp; <span class="tag soon">Building next</span> not built yet. Live today: Onboarding (emails 2–5), First Purchase, First Redemption, Verify to Redeem, Weekly Coinback, Quiet 3d, Lapsed 30d, the 11-month dormancy notice, Refer &amp; Earn and the Weekly. State Update is built once the Oklahoma dates are confirmed. New VIP Level is in final testing and is the only tier-change email players receive. The Welcome email stays with SendGrid. Every promotional email shows the company address BETTERWIN INC, 131 Continental Dr Ste 305, Newark, DE 19713.</p>
+            <div class="map-label">Status · 30 Dec 2026</div>
+            <p class="map-note" style="margin:0"><span class="tag live" style="margin-left:0">Live</span> running in Rapidpace now &nbsp; <span class="tag soon">Building next</span> not built yet. Live today: Onboarding (emails 2–5), First Purchase (emails 6 and 6b), First Redemption, Verify to Redeem, New VIP Level, Weekly Coinback, Free Player Welcome Package, Quiet 3d, Lapsed 30d, the 11-month dormancy notice, Refer &amp; Earn and the Weekly. State Update is built once the Oklahoma dates are confirmed. New VIP Level is the only tier-change email players receive. The Welcome email stays with SendGrid. Every promotional email shows the company address BETTERWIN INC, 131 Continental Dr Ste 305, Newark, DE 19713.</p>
         </div>
         
         <p class="map-intro">What each player receives and when. Tap any gold card to open that email.</p>
@@ -355,35 +355,55 @@
                 <div class="node start"><span class="what">Player signs up</span><span class="hook">Live entry at sign-up (US Onboarding segment) · RG and account checks · test domains excluded</span></div>
                 <div class="wire"><span>Immediately</span></div>
                 <a class="node email" href="us-welcome.html"><span class="when">Email 1 · Day 0<span class="tag sg">SendGrid</span></span><span class="what">Welcome to BetterWin US</span><span class="hook">100,000 GC + 2 SC · how GC and SC work</span></a>
-                <div class="wire"><span>Wait 1 day</span></div><div class="node check">Purchased yet?</div><div class="wire"><span>No</span></div>
+                <div class="wire"><span>Wait 1 day</span></div>
                 <a class="node email" href="us-daily-coins-day1.html"><span class="when">Email 2 · Day 1<span class="tag live">Live</span></span><span class="what">Your Free Daily Coins</span><span class="hook">Daily login + Daily Spin + free SC routes</span></a>
-                <div class="wire"><span>Wait 2 days</span></div><div class="node check">Purchased yet?</div><div class="wire"><span>No</span></div>
+                <div class="wire"><span>Wait 2 days</span></div>
                 <a class="node email" href="us-how-it-works-day3.html"><span class="when">Email 3 · Day 3<span class="tag live">Live</span></span><span class="what">How Prizes Work</span><span class="hook">SC → play → verify → redeem · verify early</span></a>
                 <div class="wire"><span>Wait 2 days</span></div><div class="node check">Purchased yet?</div><div class="wire"><span>No</span></div>
-                <a class="node email" href="us-first-purchase-offer-day5.html"><span class="when">Email 4 · Day 5<span class="tag live">Live</span></span><span class="what">First Purchase Bonus</span><span class="hook">$10 → 30 free SC · choose 1 of 4 packages</span></a>
-                <div class="wire"><span>Wait 2 days</span></div><div class="node check">Purchased yet?</div><div class="wire"><span>No</span></div>
+                <a class="node email" href="us-first-purchase-offer-day5-v2.html"><span class="when">Email 4 · Day 5<span class="tag live">Live</span></span><span class="what">First Purchase Bonus</span><span class="hook">$10 → 30 free SC · choose 1 of 4 packages</span></a>
+                <div class="wire"><span>Wait 2 days</span></div>
                 <a class="node email" href="us-welcome-recap-day7.html"><span class="when">Email 5 · Day 7<span class="tag live">Live</span></span><span class="what">Welcome Recap</span><span class="hook">Everything waiting · hands off to the Weekly</span></a>
                 <div class="wire"></div><div class="node end">Joins The BetterWin US Weekly</div>
-                <div class="jump">★ Any "Yes" → exits Flow 1 and enters Flow 2 (First Purchase)</div>
+                <div class="jump">★ A first purchase also starts Flow 2. Buyers skip the Day 5 offer and still receive Day 7.</div>
             </div>
         </div>
-        <div class="map-block">
+        <div class="map-block" id="ftd">
             <div class="map-label">Flow 2 · First Purchase → First Redemption</div>
             <div class="flow">
                 <div class="node start"><span class="what">First Gold Coin purchase</span><span class="hook">Live entry on the first Gold Coin purchase · purchase_count = 1</span></div>
-                <div class="wire"><span>1 hour after the platform receipt</span></div>
-                <a class="node email" href="us-first-purchase-thanks.html"><span class="when">Email 6 · +1h<span class="tag live">Live</span></span><span class="what">Thanks for Your First Purchase</span><span class="hook">How to play SC · 3x welcome play-through · set a limit</span></a>
-                <div class="wire"><span>Whenever it becomes true</span></div><div class="node check">Redemption rejected AND KYC not approved (live entry)</div><div class="wire"><span>Yes</span></div>
+                <div class="wire"><span>1 hour later</span></div>
+                <a class="node email" href="us-first-purchase-thanks-v2.html"><span class="when">Email 6 · +1h<span class="tag live">Live</span></span><span class="what">Thanks for Your First Purchase</span><span class="hook">How to play SC · 3x welcome play-through · verify now</span></a>
+                <div class="wire"><span>Wait 2 days</span></div>
+                <div class="node check">Still on one purchase?</div>
+                <div class="wire"><span>Yes</span></div>
+                <a class="node email" href="us-first-purchase-next-package.html"><span class="when">Email 6b · +2d<span class="tag live">Live</span></span><span class="what">Your Next Package</span><span class="hook">Follow-up for one-time buyers</span></a>
+                <div class="wire"><span>When they hit a big win</span></div>
+                <div class="node check">Identity not yet verified?</div>
+                <div class="wire"><span>Yes, after 1 hour</span></div>
                 <a class="node email" href="us-verify-to-redeem.html"><span class="when">Email 7 · trigger<span class="tag live">Live</span></span><span class="what">Verify to Redeem</span><span class="hook">Document checklist · timings</span></a>
-                <div class="wire"><span>First redemption paid</span></div>
+                <div class="wire"><span>First redemption</span></div>
                 <a class="node email" href="us-first-redemption.html"><span class="when">Email 8 · +24h<span class="tag live">Live</span></span><span class="what">First Redemption</span><span class="hook">Timings · $2,000 W-9 note · VIP teaser · Trustpilot review ask</span></a>
             </div>
         </div>
         <div class="map-block">
             <div class="map-label">Flow 3 · VIP (triggered)</div>
             <div class="triggers">
-                <div class="trigger"><div class="node check">VIP level increases</div><div class="wire"></div><a class="node email" href="us-vip-level-up.html"><span class="when">Level up<span class="tag test">Finalising testing</span></span><span class="what">New VIP Level</span><span class="hook">Level-up SC + bigger Coinback</span></a></div>
+                <div class="trigger"><div class="node check">VIP level increases</div><div class="wire"></div><a class="node email" href="us-vip-level-up.html"><span class="when">Level up<span class="tag live">Live</span></span><span class="what">New VIP Level</span><span class="hook">Level-up SC + bigger Coinback</span></a></div>
                 <div class="trigger"><div class="node check">Coinback credited · Wed 9:00 AM PT</div><div class="wire"></div><a class="node email" href="us-weekly-coinback.html"><span class="when">Every Wednesday<span class="tag live">Live</span></span><span class="what">Weekly Coinback</span><span class="hook">Coinback by level</span></a></div>
+            </div>
+        </div>
+        <div class="map-block">
+            <div class="map-label">Flow 4 · Free Players · Welcome Package</div>
+            <div class="flow">
+                <div class="node start"><span class="what">Active free player</span><span class="hook">No purchase · logged in during the last 7 days · signed up more than 7 days ago</span></div>
+                <div class="wire"><span>Wait 3 days</span></div>
+                <div class="node check">Purchased yet?</div>
+                <div class="wire"><span>No</span></div>
+                <a class="node email" href="us-free-player-welcome-package.html"><span class="when">Email 21<span class="tag live">Live</span></span><span class="what">Welcome Package Still Waiting</span><span class="hook">The four welcome packages</span></a>
+                <div class="wire"><span>Wait 4 days</span></div>
+                <div class="node check">Purchased yet?</div>
+                <div class="wire"><span>No</span></div>
+                <a class="node email" href="us-come-back-3d.html"><span class="when">Email 13<span class="tag live">Live</span></span><span class="what">Daily Coins Waiting</span><span class="hook">Free daily coins · no offer</span></a>
             </div>
         </div>
         <div class="map-block">
@@ -402,7 +422,7 @@
         <div class="map-block">
             <div class="map-label">Lifecycle Triggers · win-back, service &amp; compliance</div>
             <div class="triggers">
-                <div class="trigger"><div class="node check">Active player, no login for 3 days</div><div class="wire"></div><a class="node email" href="us-come-back-3d.html"><span class="when">Early nudge<span class="tag live">Live</span></span><span class="what">Daily Coins Waiting</span><span class="hook">Free daily coins · no offer</span></a></div>
+                <div class="trigger"><div class="node check">Buyer, no login for 3 days</div><div class="wire"></div><a class="node email" href="us-come-back-3d.html"><span class="when">Early nudge<span class="tag live">Live</span></span><span class="what">Daily Coins Waiting</span><span class="hook">Free daily coins · no offer</span></a></div>
                 <div class="trigger"><div class="node check">No login for 30 days</div><div class="wire"></div><a class="node email" href="us-lapsed-30d.html"><span class="when">Win-back<span class="tag live">Live</span></span><span class="what">Daily Coins Still Here</span><span class="hook">Optional small free SC gift · RG-gated</span></a></div>
                 <div class="trigger"><div class="node check">No login for 11 months</div><div class="wire"></div><a class="node email" href="us-dormancy-notice.html"><span class="when">Required notice<span class="tag live">Live</span></span><span class="what">Keep Account Active</span><span class="hook">Terms: email before inactivity</span></a></div>
                 <div class="trigger"><div class="node check">State becomes ineligible</div><div class="wire"></div><a class="node email" href="us-state-eligibility.html"><span class="when">Required notice<span class="tag soon">Building next</span></span><span class="what">State Update</span><span class="hook">Dated purchase / play / redeem window</span></a></div>
@@ -429,25 +449,25 @@
             <li class="template-item"><a href="us-welcome.html" class="template-link">1. Welcome to BetterWin US — Day 0<span class="tag sg">Sent by SendGrid</span><div class="template-desc">Reference copy of the email the platform sends via SendGrid. Sent on sign-up. Welcome coins (100,000 GC + 2 SC, credited at sign-up), the two coins explained, free daily coins, and a soft mention of the First Purchase Bonus.</div><span class="subj">Subject: Welcome to BetterWin US 🦁</span></a></li>
             <li class="template-item"><a href="us-daily-coins-day1.html" class="template-link">2. Your Free Daily Coins — Day 1<span class="tag live">Live</span><div class="template-desc">Builds the daily-login habit. The four free ways to collect SC (daily login, Daily Spin, Facebook giveaways, mail-in) and the Top 10.</div><span class="subj">Subject: Your free daily coins are ready</span></a></li>
             <li class="template-item"><a href="us-how-it-works-day3.html" class="template-link">3. How Prizes Work — Day 3<span class="tag live">Live</span><div class="template-desc">Sweeps Coins 101: collect → play → verify → redeem. Pushes early identity verification, the main cause of delayed first redemptions.</div><span class="subj">Subject: How Sweeps Coins and prizes work</span></a></li>
-            <li class="template-item"><a href="us-first-purchase-offer-day5.html" class="template-link">4. First Purchase Bonus — Day 5<span class="tag live">Live</span><div class="template-desc">The four welcome packages ($10 / $20 / $50 / $100, choose one). Clear that SC are free, a purchase does not improve chances, and limits are available.</div><span class="subj">Subject: A welcome boost for your first package</span></a></li>
-            <li class="template-item"><a href="us-first-purchase-offer-day5-v2.html" class="template-link">4. First Purchase Bonus — Day 5 v2<span class="tag test">Finalising testing</span><div class="template-desc">The same four welcome packages ($10 / $20 / $50 / $100, choose one) with $20 featured. Clear that SC are free, a purchase does not improve chances, and limits are available.</div><span class="subj">Subject: Your welcome package: pick one</span></a></li>
+            <li class="template-item"><a href="us-first-purchase-offer-day5.html" class="template-link">4. First Purchase Bonus — Day 5<span class="tag sg">Replaced by v2</span><div class="template-desc">The four welcome packages ($10 / $20 / $50 / $100, choose one). Clear that SC are free, a purchase does not improve chances, and limits are available.</div><span class="subj">Subject: A welcome boost for your first package</span></a></li>
+            <li class="template-item"><a href="us-first-purchase-offer-day5-v2.html" class="template-link">4. First Purchase Bonus — Day 5 v2<span class="tag live">Live</span><div class="template-desc">The same four welcome packages ($10 / $20 / $50 / $100, choose one) with $20 featured. Clear that SC are free, a purchase does not improve chances, and limits are available.</div><span class="subj">Subject: Your welcome package: pick one</span></a></li>
             <li class="template-item"><a href="us-welcome-recap-day7.html" class="template-link">5. Welcome Recap — Day 7<span class="tag live">Live</span><div class="template-desc">Honest last onboarding email: everything waiting in the account, no fake deadline. Hands the player off to the Weekly.</div><span class="subj">Subject: Everything waiting in your account</span></a></li>
         </ul>
         <div class="section-title">💳 Flow 2 · Purchase &amp; Redemption</div>
         <ul class="template-list">
-            <li class="template-item"><a href="us-first-purchase-thanks.html" class="template-link">6. Thanks for Your First Purchase — +1h<span class="tag live">Live</span><div class="template-desc">Complements the platform receipt: how to play SC, 3x play-through on welcome SC (1x other free SC), verify now, purchase limits.</div><span class="subj">Subject: Thanks for your first purchase</span></a></li>
-            <li class="template-item"><a href="us-first-purchase-thanks-v2.html" class="template-link">6. Thanks for Your First Purchase v2 — +1h<span class="tag test">Finalising testing</span><div class="template-desc">Same how-to-play and verify-now steps as the original, with the next package added: every Gold Coin package includes free Sweeps Coins.</div><span class="subj">Subject: You're in, your coins are ready</span></a></li>
-            <li class="template-item"><a href="us-first-purchase-next-package.html" class="template-link">6b. Your Next Package — +2d<span class="tag test">Finalising testing</span><div class="template-desc">A short follow-up two days later for players who have not bought again: the $10 / $20 / $35 packages with their free SC, and the free Daily Spin.</div><span class="subj">Subject: Ready for round two?</span></a></li>
+            <li class="template-item"><a href="us-first-purchase-thanks.html" class="template-link">6. Thanks for Your First Purchase — +1h<span class="tag sg">Replaced by v2</span><div class="template-desc">Complements the platform receipt: how to play SC, 3x play-through on welcome SC (1x other free SC), verify now, purchase limits.</div><span class="subj">Subject: Thanks for your first purchase</span></a></li>
+            <li class="template-item"><a href="us-first-purchase-thanks-v2.html" class="template-link">6. Thanks for Your First Purchase v2 — +1h<span class="tag live">Live</span><div class="template-desc">Same how-to-play and verify-now steps as the original, with the next package added: every Gold Coin package includes free Sweeps Coins.</div><span class="subj">Subject: You're in, your coins are ready</span></a></li>
+            <li class="template-item"><a href="us-first-purchase-next-package.html" class="template-link">6b. Your Next Package — +2d<span class="tag live">Live</span><div class="template-desc">A short follow-up two days later for players who have not bought again: the $10 / $20 / $35 packages with their free SC, and the free Daily Spin.</div><span class="subj">Subject: Ready for round two?</span></a></li>
             <li class="template-item"><a href="us-verify-to-redeem.html" class="template-link">7. Verify to Redeem — trigger<span class="tag svc">Service</span><span class="tag live">Live</span><div class="template-desc">For players who tried to redeem but are not yet verified. Document checklist from the Customer Acceptance Policy. No promotional content.</div><span class="subj">Subject: One step before your first redemption</span></a></li>
             <li class="template-item"><a href="us-first-redemption.html" class="template-link">8. First Redemption — 24h after payout<span class="tag live">Live</span><div class="template-desc">Complements the platform payout email: timings, the $2,000 W-9 / 1099-MISC rule, VIP teaser and a neutral Trustpilot review invitation (no reward).</div><span class="subj">Subject: Congrats on your first redemption</span></a></li>
         </ul>
         <div class="section-title">🎁 Free-to-paid · Welcome Package</div>
         <ul class="template-list">
-            <li class="template-item"><a href="us-free-player-welcome-package.html" class="template-link">21. Welcome Package Still Waiting — free player<span class="tag test">Finalising testing</span><div class="template-desc">For active free players: their one welcome package ($10 / $20 / $50 / $100) with free SC included, and a reminder that the daily coins and Daily Spin are still there.</div><span class="subj">Subject: Your welcome package hasn't been claimed yet</span></a></li>
+            <li class="template-item"><a href="us-free-player-welcome-package.html" class="template-link">21. Welcome Package Still Waiting — free player<span class="tag live">Live</span><div class="template-desc">For active free players: their one welcome package ($10 / $20 / $50 / $100) with free SC included, and a reminder that the daily coins and Daily Spin are still there.</div><span class="subj">Subject: Your welcome package hasn't been claimed yet</span></a></li>
         </ul>
         <div class="section-title">👑 Flow 3 · VIP</div>
         <ul class="template-list">
-            <li class="template-item"><a href="us-vip-level-up.html" class="template-link">9. New VIP Level<span class="tag test">Finalising testing</span><div class="template-desc">Triggered on level change. Level-up SC and Coinback by level (Bronze → Pinnacle).</div><span class="subj">Subject: You've reached a new VIP level</span></a></li>
+            <li class="template-item"><a href="us-vip-level-up.html" class="template-link">9. New VIP Level<span class="tag live">Live</span><div class="template-desc">Triggered on level change. Level-up SC and Coinback by level (Bronze → Pinnacle).</div><span class="subj">Subject: You've reached a new VIP level</span></a></li>
             <li class="template-item"><a href="us-weekly-coinback.html" class="template-link">10. Weekly Coinback<span class="tag live">Live</span><div class="template-desc">Triggered when Coinback is credited (Wednesdays 9:00 AM PT). Framed on play and VIP level, never on losses.</div><span class="subj">Subject: Your weekly Coinback is in</span></a></li>
         </ul>
         <div class="section-title">📰 Weekly &amp; Referral</div>
